@@ -37,7 +37,7 @@ sudo mv spark-2.2.0-bin-hadoop2.7 /opt/apache-spark
 /opt/apache-spark/bin/spark-submit /opt/apache-spark/examples/src/main/python/pi.py 10
 ```
 
-## README example
+## DATASETS example
 ```scala
 val textFile = spark.read.textFile("README.md")
 textFile.count()
@@ -45,9 +45,20 @@ textFile.first()
 val linesWithSpark = textFile.filter(line => line.contains("Spark"))
 textFile.filter(line => line.contains("Spark")).count() // How many lines contain "Spark"?
 ```
-
+## Find the line with most words
 ```scala
 val textFile = spark.read.textFile("README.md")
 textFile.map(line => line.split(" ").size).reduce((a, b) => if (a > b) a else b)
 
+// Alternative
+textFile.map(line => line.split(" ").size).reduce((a, b) => Math.max(a, b))
+```
+
+## Caching
+```scala
+val textFile = spark.read.textFile("README.md")
+val linesWithSpark = textFile.filter(line => line.contains("Spark"))
+linesWithSpark.cache()
+linesWithSpark.count()
+linesWithSpark.count()
 ```
