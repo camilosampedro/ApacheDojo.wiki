@@ -39,15 +39,15 @@ sudo mv spark-2.2.0-bin-hadoop2.7 /opt/apache-spark
 
 ## DATASETS example
 ```scala
-val textFile = spark.read.textFile("README.md")
+val textFile = spark.read.textFile("/user/cloudera/GitHub-Profile.md")
 textFile.count()
 textFile.first()
-val linesWithSpark = textFile.filter(line => line.contains("Spark"))
-textFile.filter(line => line.contains("Spark")).count() // How many lines contain "Spark"?
+val linesWithSpark = textFile.filter(line => line.contains("Put"))
+textFile.filter(line => line.contains("Put")).count() // How many lines contain "Put"?
 ```
 ## Find the line with most words
 ```scala
-val textFile = spark.read.textFile("README.md")
+val textFile = spark.read.textFile("/user/cloudera/GitHub-Profile.md")
 textFile.map(line => line.split(" ").size).reduce((a, b) => if (a > b) a else b)
 
 // Alternative
@@ -56,7 +56,7 @@ textFile.map(line => line.split(" ").size).reduce((a, b) => Math.max(a, b))
 
 ## Caching
 ```scala
-val textFile = spark.read.textFile("README.md")
+val textFile = spark.read.textFile("/user/cloudera/GitHub-Profile.md")
 val linesWithSpark = textFile.filter(line => line.contains("Spark"))
 linesWithSpark.cache()
 linesWithSpark.count()
